@@ -206,6 +206,25 @@ Not every game needs every phase at this weight — a small game may collapse
 Phases 1–2 or skip the simulator entirely. But the **interleaving lesson in
 Phase 3/4 and the deploy-discipline in Phase 0 apply universally.**
 
+## Keeping plan and roadmap docs honest
+
+A stale plan doc gets quoted as current status. In Oceans, `docs/alpha_roadmap.md` still
+said "#22 Deep-in-hand: decision needed" months after #22 was built and closed, and a
+session told James that a one-line gate was a "Phase-4-scale" fix because of it (bug
+259444 / #52, 2026-11-29).
+
+- **Update as you go.** Any commit that closes an issue or finishes a phase item that a
+  doc under `docs/` tracks updates that doc in the same commit: the status cell, the
+  "Last updated" line, and any "blocked on" rows it unblocks.
+- **Deprecate what you stop maintaining.** When a phase ends and its plan or roadmap
+  doc won't be kept current any longer, put a banner under its title:
+  `> **HISTORICAL — no longer maintained (deprecated YYYY-MM-DD).** ... Current status
+  lives in the GitHub issues and the git log.` Don't delete it, because the design
+  reasoning is still useful.
+- **Verify before quoting.** Before telling James something's state from a doc
+  ("not built", "decision needed", "blocked"), check the code or `git log -S` /
+  `gh issue view`. If the doc turns out to be wrong, fix it or deprecate it then and there.
+
 ## Zombie soak testing
 
 A soak test drives full games to completion using nothing but each zombie
